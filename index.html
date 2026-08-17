@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Side Bar by Miskay | Lekki Phase 1</title>
+    <style>
+        :root {
+            --primary: #c5a059;
+            --primary-dark: #a38144;
+            --dark: #121212;
+            --dark-card: #1e1e1e;
+            --light: #f4f4f4;
+            --text-muted: #b0b0b0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(18, 18, 18, 0.5), rgba(18, 18, 18, 0.8)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop') no-repeat center center/cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Menu Preview */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--dark-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Reservation Form Section */
+        .reservation-section {
+            background: linear-gradient(rgba(18, 18, 18, 0.9), rgba(18, 18, 18, 0.9)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
+            text-align: center;
+        }
+
+        .reservation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--dark-card);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group select {
+            background: var(--dark);
+            border: 1px solid #333;
+            color: var(--light);
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .reservation-form button {
+            grid-column: span 2;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reservation-form button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 50px 10%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-address {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .reservation-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .reservation-form button {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">The Side Bar</div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Reservations</a></li>
+            </ul>
+        </nav>
+        <a href="#reservation" class="cta-btn">Book Table</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>The Side Bar by Miskay</h1>
+        <p>Exquisite Dining & Cocktail Experience in the Heart of Lekki Phase 1</p>
+        <div class="hero-buttons">
+            <a href="#reservation" class="cta-btn">Reserve a Table</a>
+            <a href="#menu" class="btn-outline">View Menu</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
+            <h2>Our Story</h2>
+            <p>Elegance meets flavor</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>A Class Above the Rest</h3>
+                <p>Located at 13 Emma Abimbola Cole, Lekki Phase 1, The Side Bar by Miskay offers an unparalleled atmosphere where refined dining meets sophisticated nightlife.</p>
+                <p>Whether you're joining us for an intimate dinner, business luncheon, or evening cocktails, our culinary team curates unforgettable flavors designed to elevate your palate.</p>
+            </div>
+            <div class="about-img"></div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="section-title">
+            <h2>Signature Selections</h2>
+            <p>Taste the distinction</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-header">
+                    <h4>Truffle Honey Wings</h4>
+                    <span class="price">₦12,500</span>
+                </div>
+                <p>Crispy glazed chicken wings infused with black truffle oil and organic wild honey.</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-header">
+                    <h4>Miskay Special Grill Platter</h4>
+                    <span class="price">₦45,000</span>
+                </div>
+                <p>An exquisite assortment of tiger prawns, lamb chops, grilled beef fillet, and seasoned plantains.</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-header">
+                    <h4>Seafood Alfredo Pasta</h4>
+                    <span class="price">₦22,000</span>
+                </div>
+                <p>Fettuccine pasta tossed in a rich, creamy garlic parmesan sauce with fresh calamari and prawns.</p>
+            </div>
+            <div class="menu-item">
+                <div class="menu-header">
+                    <h4>Golden Sunset Cocktail</h4>
+                    <span class="price">₦9,500</span>
+                </div>
+                <p>Premium aged rum blended with fresh passion fruit juice, lime, and custom bitters.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="reservation-section">
+        <div class="section-title">
+            <h2>Table Reservation</h2>
+            <p>Secure your spot instantly via WhatsApp</p>
+        </div>
+        <form class="reservation-form" id="bookingForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required placeholder="e.g. 08012345678">
+            </div>
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Time</label>
+                <select id="time" required>
+                    <option value="">Select Time</option>
+                    <option value="4:00 PM">4:00 PM</option>
+                    <option value="6:00 PM">6:00 PM</option>
+                    <option value="8:00 PM">8:00 PM</option>
+                    <option value="10:00 PM">10:00 PM</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="guests">Number of Guests</label>
+                <select id="guests" required>
+                    <option value="1 Person">1 Person</option>
+                    <option value="2 Guests">2 Guests</option>
+                    <option value="3-5 Guests">3-5 Guests</option>
+                    <option value="6+ VIP Table">6+ VIP Table</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="seating">Seating Preference</label>
+                <select id="seating">
+                    <option value="Indoor Dining">Indoor Dining</option>
+                    <option value="Lounge Area">Lounge Area</option>
+                    <option value="Outdoor Terrace">Outdoor Terrace</option>
+                </select>
+            </div>
+            <button type="submit">Confirm Booking via WhatsApp</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="margin-bottom: 15px;">The Side Bar by Miskay</div>
+        <p class="footer-address">13 Emma Abimbola Cole, Lekki Phase 1, Lagos</p>
+        <p>Open Daily · 12:00 PM – 11:00 PM</p>
+        <p style="margin-top: 30px; font-size: 0.8rem; color: #555;">&copy; 2026 The Side Bar by Miskay. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Instant WhatsApp Integration -->
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Collect form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            const seating = document.getElementById('seating').value;
+
+            // Format message for restaurant's WhatsApp (+234 904 614 6129)
+            const whatsappNumber = '2349046146129';
+            const message = `Hello, I would like to book a table at The Side Bar by Miskay.%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Date:* ${encodeURIComponent(date)}%0A*Time:* ${encodeURIComponent(time)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Seating:* ${encodeURIComponent(seating)}`;
+
+            // Open WhatsApp direct link
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        });
+    </script>
+</body>
+</html>
